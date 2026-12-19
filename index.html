@@ -84,6 +84,17 @@ html.xmas .logo::before{content:"";position:absolute;left:-.26em;top:-.36em;widt
 .big:active{transform:translateY(2px)}
 .irow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px;color:#9fd6ff;font-size:14px}
 .irow span{flex:0 1 auto;margin-inline-end:auto;text-align:start;letter-spacing:.08em;background:rgba(8,13,44,.85);border:2px solid #2c3f8a;padding:10px 14px;color:#e6ecff}
+#iStory{position:relative;overflow:visible;color:#ffd166;border-color:#ffd166;background:linear-gradient(180deg,#2a1d06,#120b22);box-shadow:0 0 0 2px #000,0 0 16px rgba(255,209,102,.45);animation:stglow 2.2s ease-in-out infinite;text-shadow:0 0 8px rgba(255,209,102,.6)}
+#iStory:hover{color:#fff1c4;box-shadow:0 0 0 2px #000,0 0 26px rgba(255,209,102,.8);transform:translateY(-1px)}
+#iStory .stsh{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#iStory .stsh::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,241,196,.45),transparent);animation:stshine 3.2s ease-in-out infinite}
+#iStory .stsp4{display:inline-block;font-style:normal;animation:stspk 2.4s linear infinite}
+.newb{position:absolute;top:-11px;right:-12px;background:#ff5a36;color:#fff;font:10px/1 Silkscreen,monospace;letter-spacing:.08em;padding:3px 5px;border:2px solid #000;box-shadow:0 2px 0 #000;transform:rotate(8deg);text-shadow:none;animation:stnew 1.6s ease-in-out infinite;pointer-events:none;z-index:2}
+@keyframes stglow{50%{box-shadow:0 0 0 2px #000,0 0 26px rgba(255,209,102,.75)}}
+@keyframes stshine{0%,55%{left:-60%}100%{left:130%}}
+@keyframes stspk{to{transform:rotate(360deg)}}
+@keyframes stnew{50%{transform:rotate(8deg) translateY(-3px) scale(1.06)}}
+@media (prefers-reduced-motion:reduce){#iStory,#iStory .stsh::after,#iStory .stsp4,.newb{animation:none}}
 .sm{background:rgba(8,13,44,.85);color:#e6ecff;border:2px solid #2c3f8a;font:14px Silkscreen,monospace;padding:0 16px;min-height:44px;letter-spacing:.08em}
 .sm:hover{border-color:#4fb0ff}
 #archBox{margin-top:12px;text-align:start;background:rgba(5,8,34,.92);border:2px solid #4fb0ff;max-height:46vh;max-height:46svh;overflow:auto}
@@ -159,7 +170,7 @@ header .mbtn{width:44px;height:44px;background:var(--card);border:1px solid var(
       <p>Every prompt has a list of accepted answers, each with a fixed rarity. Answers that aren't on the list don't count, so try another.</p>
     </div>
     <button class="big" id="begin">▲ BEGIN ASCENT ▲</button>
-    <div class="irow"><span id="streak"></span><button class="sm" id="iStory">STORY ✦</button><button class="sm" id="iMulti">ROCKET ROYALE ⚔</button><button class="sm" id="iArch" aria-expanded="false">ARCHIVE ↺</button><button class="sm" id="iPractice">PRACTICE ∞</button></div>
+    <div class="irow"><span id="streak"></span><button class="sm" id="iStory"><i class="stsh" aria-hidden="true"></i>STORY <i class="stsp4" aria-hidden="true">✦</i><b class="newb">NEW</b></button><button class="sm" id="iMulti">ROCKET ROYALE ⚔</button><button class="sm" id="iArch" aria-expanded="false">ARCHIVE ↺</button><button class="sm" id="iPractice">PRACTICE ∞</button></div>
     <div id="archBox" hidden></div>
   </div>
 </section>
@@ -696,6 +707,8 @@ header nav button:last-child{border-right:0}
 header nav button:hover{color:#e6ecff;background:#0a1236}
 header nav button[aria-pressed=true]{background:#0d1a4a;color:#fff;font-weight:400;text-shadow:0 0 8px rgba(83,214,255,.8);box-shadow:inset 0 -3px 0 #53d6ff}
 header nav button[aria-pressed=true]::before{content:"▶";margin-right:8px;color:#53d6ff;font-size:12px;vertical-align:1px}
+header nav #mStory{color:#ffd166;text-shadow:0 0 8px rgba(255,209,102,.55)}header nav #mStory:hover{color:#fff1c4;background:#1a1530}
+header nav #mStory .newb{top:-9px;right:-6px;font-size:8px;padding:1px 4px}
 header nav #mRoyale{color:#ff8ac9}header nav #mRoyale:hover{color:#ffc2e2}
 header nav #mRoyale[aria-pressed=true]{box-shadow:inset 0 -3px 0 #ff8ac9;text-shadow:0 0 8px rgba(255,138,201,.8)}
 header .snd{border-radius:0;min-height:44px;padding:0 16px;background:#050a20;border:2px solid #23336a;box-shadow:0 0 0 2px #02030a;font:12px Silkscreen,monospace;letter-spacing:.14em;text-transform:uppercase;color:#cfe6ff;cursor:pointer}
@@ -708,7 +721,7 @@ header .snd:hover{border-color:#53d6ff}
   <button class="mbtn" id="hMenu" aria-label="Open menu">≡</button>
   <h1><svg class="hrk" viewBox="0 0 8 12" aria-hidden="true" shape-rendering="crispEdges"><rect x="3" y="0" width="2" height="1" fill="#ff5a36"/><rect x="2" y="1" width="4" height="2" fill="#ff5a36"/><rect x="2" y="3" width="4" height="6" fill="#f4efe0"/><rect x="3" y="4" width="2" height="2" fill="#2f72cf"/><rect x="0" y="7" width="2" height="3" fill="#ff5a36"/><rect x="6" y="7" width="2" height="3" fill="#ff5a36"/><rect class="hfl" x="3" y="9" width="2" height="3" fill="#ffd166"/></svg><span>Lift<b>off</b></span></h1>
   <p class="htag"><span class="led" aria-hidden="true"></span><span>SEVEN PROMPTS A DAY · SAME FOR EVERYONE</span><i>Common answers barely leave the pad. Rare ones reach orbit.</i></p>
-  <nav aria-label="Mode"><button id="mDaily" aria-pressed="true">Daily</button><button id="mPractice" aria-pressed="false">Practice</button><button id="mRoyale" aria-pressed="false">Rocket Royale</button></nav>
+  <nav aria-label="Mode"><button id="mDaily" aria-pressed="true">Daily</button><button id="mPractice" aria-pressed="false">Practice</button><button id="mStory" aria-pressed="false">Story<b class="newb">NEW</b></button><button id="mRoyale" aria-pressed="false">Rocket Royale</button></nav>
   <button class="snd" id="snd" aria-pressed="true">Sound on</button>
 </div></header>
 
@@ -3961,7 +3974,7 @@ function quit(){mp.classList.remove("inroom");chatOpen=false;$("chatp").hidden=t
   $("mstart").hidden=false;$("mlobby").hidden=true;$("msetp").hidden=true;$("mhowp").hidden=true;$("mover").hidden=true;$("mcard").hidden=true;$("mbar").hidden=true;$("mready").hidden=true;$("mlab").innerHTML="";
   const it=$("intro");it.hidden=false;document.body.style.overflow="hidden";if(storyBoss)stBossBack()}
 $("mquit").addEventListener("click",quit);
-$("mRoyale").addEventListener("click",()=>$("iMulti").click());$("mleave").addEventListener("click",quit);
+$("mRoyale").addEventListener("click",()=>$("iMulti").click());$("mStory").addEventListener("click",()=>$("iStory").click());$("mleave").addEventListener("click",quit);
 $("iMulti").addEventListener("click",()=>{hangar();hangarAnim();try{$("mname").value=localStorage.getItem("liftoff-name")||""}catch(e){}sfx.click();mp.hidden=false;mpLock(true);mSize();cancelAnimationFrame(mraf);mraf=requestAnimationFrame(mDraw);if(!matchMedia("(pointer:coarse)").matches)$("mname").focus()});
 function mpLock(on){const v=document.querySelector('meta[name="viewport"]');document.documentElement.classList.toggle("mpon",on);if(v)v.content="width=device-width, initial-scale=1"+(on?", interactive-widget=resizes-content":"");scrollTo(0,0)}
 addEventListener("resize",()=>{if(!mp.hidden){mSize();scrollTo(0,0)}});if(window.visualViewport)visualViewport.addEventListener("resize",()=>{if(!mp.hidden){mSize();if(document.activeElement===document.body)scrollTo(0,0)}});
@@ -4047,9 +4060,9 @@ function stBg(top,bot,now,speed){const g=sx.createLinearGradient(0,0,0,sH);g.add
 function stRocket(x,y,fl,now){skinDraw(sx,x+7,y,"#ff5a36",mySkin,false,fl,false,now)}
 // ---- screens ----
 function stShow(view){for(const v of ["stmap","stbrief","stplay","stres","stcut"])$(v).hidden=v!==view;sv.dataset.v=view}
-function stOpen(){sv.hidden=false;mpLock(true);stSize();cancelAnimationFrame(stRaf);stRaf=requestAnimationFrame(stDraw);
+let stFromIntro=true;function stOpen(){stFromIntro=!$("intro").hidden;sv.hidden=false;mpLock(true);stSize();cancelAnimationFrame(stRaf);stRaf=requestAnimationFrame(stDraw);
   if(!SS.cut.c1){SS.cut.c1=1;stSave();stCut("intro",0,()=>{stMap()})}else stMap()}
-function stClose(){stStop();sv.hidden=true;mpLock(false);cancelAnimationFrame(stRaf);$("intro").hidden=false;document.body.style.overflow="hidden"}
+function stClose(){stStop();sv.hidden=true;mpLock(false);cancelAnimationFrame(stRaf);if(stFromIntro){$("intro").hidden=false;document.body.style.overflow="hidden"}}
 function stMap(){stShow("stmap");const tot=STORY.reduce((s,c)=>s+c.ms.reduce((q,m)=>q+(SS.stars[m.id]||0),0),0);$("sttot").textContent=`★ ${tot} / ${STORY.length*9}`;
   $("stchs").innerHTML=STORY.map((c,i)=>{const open=chOpen(i),done=chDone(c);let prev=true;
     return`<section class="stch${open?"":" lock"}${done?" done":""}"><canvas class="stpl" data-pl="${c.pl}" width="48" height="48"></canvas><div class="stchh"><small>CHAPTER ${c.id}</small><b>${c.name}</b><em>${c.sub}</em></div>
@@ -4274,6 +4287,7 @@ function stPromptFx(now){const R=stRun,el=$("stq"),q=el.dataset.q||"",rz=R.rs||[
   if(el.textContent!==s)el.textContent=s}
 // ---- wiring ----
 $("iStory").addEventListener("click",()=>{sfx.click();stOpen()});
+if(ymd(new Date())>"2027-01-31")document.querySelectorAll(".newb").forEach(b=>b.remove());
 $("stx").addEventListener("click",()=>{stClose()});
 $("stchs").addEventListener("click",e=>{const b=e.target.closest(".stm");if(b&&!b.disabled){sfx.click();stBrief(b.dataset.m)}});
 $("stback").addEventListener("click",()=>stMap());$("stgo").addEventListener("click",()=>{sfx.click();stLaunch($("stgo").dataset.m)});
