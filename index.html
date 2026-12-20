@@ -56,6 +56,12 @@ html.xmas .logo::before{content:"";position:absolute;left:-.26em;top:-.36em;widt
 @keyframes xbl{0%{opacity:1}50%{opacity:.35;box-shadow:none}}
 @media(max-width:700px){.xlights i:nth-child(n+17){display:none}}
 @media(prefers-reduced-motion:reduce){.xlights i{animation:none}}
+#nybar{display:inline-block;margin:0 0 10px;padding:6px 12px;background:rgba(10,8,30,.78);border:2px solid #ffd166;box-shadow:0 0 0 2px #000,0 0 18px rgba(255,209,102,.35);font:13px Silkscreen,monospace;letter-spacing:.12em;color:#fff1c4;text-shadow:0 2px 0 #000}
+#nybar[hidden]{display:none}#nybar b{color:#ffd166;font-weight:400}#nybar span{color:#ff8ac9;font-variant-numeric:tabular-nums}
+#nycd{position:fixed;inset:0;z-index:290;display:grid;place-items:center;align-content:center;pointer-events:none;text-align:center;font-family:"Press Start 2P",monospace}
+#nycd[hidden]{display:none}#nycd b{display:block;font-size:clamp(70px,22vw,220px);color:#fff;text-shadow:-6px 0 #ff5a36,6px 0 rgba(79,176,255,.7),0 10px 0 #000}
+#nycd small{display:block;font-size:clamp(16px,4.5vw,40px);color:#ffd166;letter-spacing:.12em;text-shadow:0 4px 0 #000;margin-bottom:14px}#nycd.fin b{color:#ffd166;animation:stglitch 1.6s steps(1) infinite}
+#nycd.pop{animation:nypop .6s cubic-bezier(.2,1.6,.4,1) both}@keyframes nypop{from{transform:scale(2.2);opacity:0;filter:blur(6px)}}
 #xtoast{position:fixed;left:50%;top:16%;transform:translate(-50%,-12px);z-index:300;opacity:0;pointer-events:none;background:#0b1642;border:3px solid #e8262e;box-shadow:0 0 0 3px #02030a,0 0 30px rgba(232,38,46,.5);padding:10px 16px;font:14px Silkscreen,monospace;color:#fff;transition:opacity .3s,transform .3s;width:max-content;max-width:min(92vw,520px);text-align:center;line-height:1.5}
 #xtoast.on{opacity:1;transform:translate(-50%,0)}#xtoast b{color:#ffd166}
 </style>
@@ -157,8 +163,10 @@ header .mbtn{width:44px;height:44px;background:var(--card);border:1px solid var(
   <canvas id="bg" aria-hidden="true"></canvas>
   <div class="scan"></div>
   <button class="hmenu" id="iMenu" aria-label="Open menu">≡</button>
+  <div id="nycd" hidden aria-live="polite"></div>
   <div class="icorner"><button class="sm" id="iSnd">Sound on</button></div>
   <div class="iwrap">
+    <p id="nybar" hidden></p>
     <h1 class="logo">LIFTOFF</h1>
     <p class="isub">THE DAILY LAUNCH</p>
     <p class="itag">7 prompts · 27 seconds each · rarer answers fly higher</p>
@@ -3097,6 +3105,51 @@ function xPref(){try{return localStorage.getItem("liftoff-ev-xmas")}catch(e){ret
 let XMAS=(()=>{try{const q=new URLSearchParams(location.search).get("xmas");if(q!==null)return q!=="0"}catch(e){}const p=xPref();return p==="on"?true:p==="off"?false:XSEASON})();
 function setXmas(on,save){XMAS=on;document.documentElement.classList.toggle("xmas",on);if(save)try{localStorage.setItem("liftoff-ev-xmas",on?"on":"off")}catch(e){}try{dispatchEvent(new Event("resize"))}catch(e){}}
 setXmas(XMAS,false);
+// ===== New Year event: fireworks, a countdown to midnight and a finale. On by default Dec 28 - Jan 3; equippable from Archive > Events =====
+const NYOFF=(()=>{try{const q=new URLSearchParams(location.search).get("nyclock");if(q){const t=new Date(q).getTime();if(isFinite(t))return t-Date.now()}}catch(e){}return 0})();
+const nyNow=()=>new Date(Date.now()+NYOFF);
+const nyYear=()=>{const d=nyNow();return d.getMonth()===11?d.getFullYear()+1:d.getFullYear()};
+const NYSEASON=(()=>{const d=nyNow(),m=d.getMonth(),dd=d.getDate();return(m===11&&dd>=28)||(m===0&&dd<=3)})();
+function nyPref(){try{return localStorage.getItem("liftoff-ev-ny")}catch(e){return null}}
+let NY=(()=>{try{const q=new URLSearchParams(location.search).get("ny");if(q!==null)return q!=="0"}catch(e){}if(NYOFF)return true;const p=nyPref();return p==="on"?true:p==="off"?false:NYSEASON})();
+function setNy(on,save){NY=on;document.documentElement.classList.toggle("ny",on);if(save)try{localStorage.setItem("liftoff-ev-ny",on?"on":"off")}catch(e){}nyBanner()}
+const FWC=[["#ff5a36","#ffd166"],["#4fb0ff","#e6f6ff"],["#35d0a5","#d8fff0"],["#ff5ad1","#ffd0f4"],["#ffd166","#fff6d0"],["#c58cff","#f0dcff"],["#ff2a4a","#ffd0d8"]];
+function fwBoom(big){const a=A();if(!a)return;try{const t=a.currentTime,n=Math.floor(a.sampleRate*(big?1.2:.7)),b=a.createBuffer(1,n,a.sampleRate),d=b.getChannelData(0);
+  for(let i=0;i<n;i++){const k=i/n;d[i]=(Math.random()*2-1)*Math.pow(1-k,big?2.2:3)*(k>.25&&Math.random()<.02?3:1)}
+  const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffer=b;f.type="lowpass";f.frequency.setValueAtTime(big?2600:3200,t);f.frequency.exponentialRampToValueAtTime(300,t+(big?1:.6));
+  g.gain.value=big?.35:.22;s.connect(f).connect(g).connect(a.destination);s.start(t);tone(70,0,.35,"sine",big?.3:.18,35)}catch(e){}}
+function fwWhistle(){try{tone(900+Math.random()*300,0,.7,"sine",.025,1900+Math.random()*400)}catch(e){}}
+// st: {sh:[], sp:[], flash, tAuto}. F(c,x,y,w,h) draws, FA(c,x,y,w,h,a) draws with alpha.
+function fwLaunch(st,W,H,x,ty,loud,big){const c=FWC[Math.floor(Math.random()*FWC.length)],sy=H+2,vy=-Math.sqrt(2*60*Math.max(10,sy-ty));
+  st.sh.push({x,y:sy,vx:(Math.random()-.5)*6,vy,ty,c,loud,big:!!big,ty2:["peony","ring","willow","crackle","peony"][Math.floor(Math.random()*5)]});if(loud)fwWhistle()}
+function fwBurst(st,s){const n=s.big?90:s.ty2==="ring"?36:56,sp=s.big?55:s.ty2==="willow"?26:38;
+  for(let i=0;i<n;i++){const a=s.ty2==="ring"?i/n*6.283:Math.random()*6.283,v=s.ty2==="ring"?sp:sp*(.35+Math.random()*.75);
+    st.sp.push({x:s.x,y:s.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:0,m:s.ty2==="willow"?2.6:1.3+Math.random()*.6,c:Math.random()<.25?s.c[1]:s.c[0],cr:s.ty2==="crackle",wl:s.ty2==="willow"})}
+  st.flash=Math.min(1,(st.flash||0)+(s.big?.5:.22));if(s.loud)fwBoom(s.big)}
+function fwStep(st,F,FA,W,H,dt,rate,top,bot){st.sh=st.sh||[];st.sp=st.sp||[];dt=Math.min(.05,dt);
+  if(rate>0&&Math.random()<rate*dt)fwLaunch(st,W,H,W*(.08+Math.random()*.84),H*(top+Math.random()*(bot-top)),false,false);
+  for(let i=st.sh.length-1;i>=0;i--){const s=st.sh[i];s.x+=s.vx*dt;s.y+=s.vy*dt;s.vy+=60*dt;FA("#fff6d0",s.x,s.y,1,2,.9);FA(s.c[0],s.x,s.y+2,1,2,.5);
+    if(s.vy>=-4||s.y<=s.ty){fwBurst(st,s);st.sh.splice(i,1)}}
+  for(let i=st.sp.length-1;i>=0;i--){const p=st.sp[i];p.l+=dt;if(p.l>p.m){st.sp.splice(i,1);continue}const dr=p.wl?.97:.94;p.vx*=Math.pow(dr,dt*60);p.vy=p.vy*Math.pow(dr,dt*60)+(p.wl?22:14)*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+    const k=1-p.l/p.m;if(p.cr&&p.l>p.m*.5&&Math.random()<.5)continue;FA(p.l<.12?"#ffffff":p.c,p.x,p.y,1,1,Math.min(1,k*1.4));if(p.wl&&k>.3)FA("#ffd166",p.x,p.y-1,1,1,k*.35)}
+  if(st.sp.length>900)st.sp.splice(0,st.sp.length-900);
+  st.flash=Math.max(0,(st.flash||0)-dt*1.6)}
+function fwFlash(st,FA,W,H){if(st.flash>.01)FA("#ffe9c4",0,0,W,H,st.flash*.12)}
+// the banner on the start screen, and the countdown/finale at midnight
+let nyFinaleT=0,nyLastCd="";
+function nyBanner(){const el=document.getElementById("nybar");if(!el)return;const d=nyNow(),m=d.getMonth(),dd=d.getDate(),Y=nyYear();
+  if(!NY){el.hidden=true;return}el.hidden=false;
+  if(m===11&&dd===31){const mid=new Date(d.getFullYear()+1,0,1).getTime(),left=Math.max(0,mid-d.getTime()),h=Math.floor(left/3.6e6),mi=Math.floor(left/6e4)%60,s=Math.floor(left/1e3)%60;
+    el.innerHTML=`🎆 <b>${Y}</b> IN <span>${String(h).padStart(2,"0")}:${String(mi).padStart(2,"0")}:${String(s).padStart(2,"0")}</span>`}
+  else if(m===0&&dd<=3)el.innerHTML=`🎆 HAPPY NEW YEAR <b>${Y}</b> 🎆`;
+  else if(m===11&&dd>=26){const days=32-dd;el.innerHTML=`🎆 <b>${Y}</b> IN ${days} DAYS · TAP THE SKY`}
+  else el.innerHTML=`🎆 FIREWORKS ON · TAP THE SKY`}
+function nyTick(){if(!NY)return;nyBanner();const d=nyNow(),m=d.getMonth(),dd=d.getDate(),cd=document.getElementById("nycd");
+  if(m===11&&dd===31&&d.getHours()===23&&d.getMinutes()===59&&d.getSeconds()>=50){const n=String(60-d.getSeconds());if(n!==nyLastCd){nyLastCd=n;cd.hidden=false;cd.innerHTML=`<b>${n}</b>`;cd.classList.remove("pop");void cd.offsetWidth;cd.classList.add("pop");try{tone(n==="1"?1175:880,0,.18,"square",.06)}catch(e){}}}
+  else if(m===0&&dd===1&&d.getHours()===0&&d.getMinutes()===0&&!nyFinaleT){nyFinaleT=performance.now();cd.hidden=false;cd.innerHTML=`<small>HAPPY NEW YEAR</small><b>${nyYear()}</b>`;cd.classList.remove("pop");void cd.offsetWidth;cd.classList.add("pop","fin");try{sfx.finish()}catch(e){}setTimeout(()=>{cd.hidden=true;cd.classList.remove("fin")},14000)}}
+setInterval(nyTick,250);
+const nyFinaleRate=()=>nyFinaleT&&performance.now()-nyFinaleT<60000?7:0;
+setNy(NY,false);
 const XPAL={w:"#ffffff",e:"#d6e2f0",r:"#e8262e",d:"#9e1620",s:"#f4c9a0",k:"#141833",v:"#c9d2e6",g:"#ffd166",y:"#d9a032",b:"#7a4a26",B:"#8a5a34",L:"#b98b5c",p:"#35d0a5",q:"#4fb0ff",m:"#ff5ad1",n:"#ff2a2a"};
 const SANTA_SP=[
 "...........w..........",
@@ -3179,7 +3232,7 @@ function skyAt(t){for(let i=1;i<SKY.length;i++)if(t<=SKY[i][0]){const a=SKY[i-1]
 const ease=p=>p<.5?2*p*p:1-((-2*p+2)**2)/2,eout=p=>1-(1-p)**3;
 function R(c,x,y,w,h){gx.fillStyle=c;gx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
 function RA(c,x,y,w,h,a){const o=gx.globalAlpha;gx.globalAlpha=a;R(c,x,y,w,h);gx.globalAlpha=o}
-let gSanta=null;const gGifts=[],gSnow=[];
+let gSanta=null;const gGifts=[],gSnow=[],gFw={};
 gm.addEventListener("click",e=>{if(!XMAS||!gSanta||e.target.closest("button,a,input,form,.gcard,.hud"))return;const cx=e.clientX/gS,cy=e.clientY/gS;
   if(hitSanta(gSanta,cx,cy)){giftAdd(gGifts,gSanta.x+6,gSanta.y+4,14);santaCaught()}});
 // ---- game-screen art: detailed rocket, layered flame, puffy smoke, dithered sky, ambient life ----
@@ -3252,6 +3305,7 @@ function gDraw(now){
     for(let x=0;x<gW;x++){const dx=x-cx;if(Math.abs(dx)>=R0)continue;const y=cy-Math.sqrt(R0*R0-dx*dx);if(y>gH)continue;R("#8cc4f7",x,y-1,1,1);R("#2c66c4",x,y,1,4);R("#1c4fb0",x,y+4,1,gH)}}
   if(camLog>5){const k=Math.min(1,(camLog-5)/(LGMOON-5)),r=Math.round(3+k*Math.min(gW,gH)*.18),mx=gW*.8,my=gH*.32;
     for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++)if(x*x+y*y<=r*r)R((x+y>r*.4)?"#cfc7b0":"#f4efe0",mx+x,my+y,1,1)}
+  if(NY&&!TH&&alt<15){fwStep(gFw,R,RA,gW,gH,dt,.3*(1-alt/15)+nyFinaleRate(),.06,.4);fwFlash(gFw,RA,gW,gH)}
   if(XMAS&&!TH){gSanta=sa>.35?santaPass(now,30000,10000,gW,gH,.08,.42):null;if(gSanta){gx.globalAlpha=Math.min(1,(sa-.35)*3);santaDraw(R,gSanta.x,gSanta.y,now);gx.globalAlpha=1;if(Math.random()<dt*.5)giftAdd(gGifts,gSanta.x+6,gSanta.y+4,1)}
     giftStep(gGifts,R,dt,gH);if(alt<15)snowStep(gSnow,RA,gW,gH,dt,alt<6?.85:.85*(15-alt)/9,now)}
   if(TH)drawTheme(now);
@@ -3283,7 +3337,8 @@ const C=["#02030a","#04061a","#070c2c","#0b1642","#11245e","#183680","#204ca3","
 function size(){const S=innerWidth<700?3:4;W=Math.ceil(innerWidth/S);H=Math.ceil(innerHeight/S);cv.width=W;cv.height=H}
 function rect(c,x,y,w,h){g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)}
 function rectA(c,x,y,w,h,a){g.globalAlpha=a;rect(c,x,y,w,h);g.globalAlpha=1}
-let iLast=0,iSanta=null;const iGifts=[],iSnow=[];
+let iLast=0,iSanta=null;const iGifts=[],iSnow=[],iFw={};
+intro.addEventListener("click",e=>{if(!NY||e.target.closest("button,a,input,#howBox,#archBox,.logo,#nybar"))return;const S=innerWidth<700?3:4,cx=e.clientX/S,cy=e.clientY/S;if(cy>H*.8)return;fwLaunch(iFw,W,H,cx,cy,true,Math.random()<.2)});
 intro.addEventListener("click",e=>{if(!XMAS||!iSanta||e.target.closest("button,a,input,#howBox,#archBox,.logo"))return;const S=innerWidth<700?3:4,cx=e.clientX/S,cy=e.clientY/S;
   if(hitSanta(iSanta,cx,cy)){giftAdd(iGifts,iSanta.x+6,iSanta.y+4,12);santaCaught()}});
 function draw(now){
@@ -3297,6 +3352,7 @@ function draw(now){
   rect("#bdb49c",mx-mr*.3,my-mr*.2,2,2);rect("#bdb49c",mx+mr*.2,my+mr*.3,3,2);rect("#bdb49c",mx-mr*.5,my+mr*.4,2,1);
   for(const c of clouds){const x=((c.x*(W+80)+now*.004*c.s)%(W+80))-40,y=c.y*H;rect("#dfeaf5",x,y,c.w,4);rect("#fff",x+3,y-3,c.w-8,4);rect("#fff",x+c.w*.3,y-6,c.w*.35,4)}
   const px=Math.round(W*(W<200?.86:.2)),dt=Math.min(.05,(now-(iLast||now))/1000);iLast=now;
+  if(NY){fwStep(iFw,rect,rectA,W,H,dt,.45+nyFinaleRate(),.08,.42);fwFlash(iFw,rectA,W,H)}
   if(XMAS){iSanta=santaPass(now,24000,9000,W,H,.06,.3);if(iSanta)santaDraw(rect,iSanta.x,iSanta.y,now);giftStep(iGifts,rect,dt,hz)}
   if(XMAS){rect("#8ea6c8",0,hz,W,H-hz);rect("#dce8f6",0,hz,W,1);
     for(let x=0;x<W;x+=1){const h=Math.round(3+2*Math.sin(x*.08)+2*Math.sin(x*.023+1));rect("#a9bfdc",x,hz-h,1,h);rect("#e6f0fb",x,hz-h,1,1)}
@@ -3314,7 +3370,9 @@ function draw(now){
   if(XMAS)snowStep(iSnow,rectA,W,H,dt,.9,now);
   if(!intro.hidden&&!reduce)raf=requestAnimationFrame(draw);
 }
-size();addEventListener("resize",()=>{size();if(reduce)draw(performance.now())});raf=requestAnimationFrame(draw);
+size();addEventListener("resize",()=>{size();if(!intro.hidden){cancelAnimationFrame(raf);draw(performance.now())}});raf=requestAnimationFrame(draw);
+// however the start screen comes back (menu Home, leaving Royale or Story, closing a pack), restart its animation
+new MutationObserver(()=>{if(!intro.hidden){cancelAnimationFrame(raf);iLast=0;raf=requestAnimationFrame(draw)}}).observe(intro,{attributes:true,attributeFilter:["hidden"]});
 document.body.style.overflow="hidden";
 const iS=$("iSnd"),syncS=()=>iS.textContent=muted?"Sound off":"Sound on";syncS();
 iS.addEventListener("click",()=>{sb.click();syncS()});sb.addEventListener("click",syncS);
@@ -3336,7 +3394,7 @@ function leave(m,dt){if(lift||leaving)return;if(m!==mode||m!=="daily")setMode(m,
   if(reduce){draw(performance.now());go()}else setTimeout(go,1300)}
 $("begin").addEventListener("click",()=>leave("daily"));
 $("iPractice").addEventListener("click",()=>leave("practice"));
-const EVENTS=[{id:"xmas",ic:"❄",name:"Christmas",desc:"Snow, lights, snowy pads and Santa in the sky",on:()=>XMAS,set:v=>setXmas(v,true)}];
+const EVENTS=[{id:"ny",ic:"🎆",name:"New Year",desc:"Fireworks you can tap to launch, a countdown to midnight and a finale",on:()=>NY,set:v=>setNy(v,true)},{id:"xmas",ic:"❄",name:"Christmas",desc:"Snow, lights, snowy pads and Santa in the sky",on:()=>XMAS,set:v=>setXmas(v,true)}];
 function evList(){return"<h3>EVENTS</h3>"+EVENTS.map(e=>`<button class="arow erow${e.on()?" eon":""}" data-ev="${e.id}" aria-pressed="${e.on()}"><b>${e.ic}</b><span>${esc(e.name)}<small>${esc(e.desc)}</small></span><em>${e.on()?"EQUIPPED ✓":"EQUIP"}</em></button>`).join("")}
 function archList(){
   const box=$("archBox"),rows=[],x=pdate(today);x.setDate(x.getDate()-1);
@@ -3401,7 +3459,7 @@ const hpMax=()=>ST().hp,ansMs=()=>ST().t*1000,sdR=()=>ST().sd||99;
 let mW=0,mH=0,mS=3,mraf=0,RM=null,MR=null,code="",G=null,gAt=0,lastG=null,isHost=false,hostT=0,hostI=0,mine=null,lastKey="",introT0=0,shots=[],hpShown={},booms=[],judging=false,tickI=0,hsI=0,names={};
 const mR=(c,x,y,w,h)=>{mx.fillStyle=c;mx.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
 const mRA=(c,x,y,w,h,a)=>{const o=mx.globalAlpha;mx.globalAlpha=a;mR(c,x,y,w,h);mx.globalAlpha=o};
-let mSanta=null;const mGifts=[],mSnow=[];xLights($("intro"));xLights(mp);
+let mSanta=null;const mGifts=[],mSnow=[],mFw={};xLights($("intro"));xLights(mp);
 mp.addEventListener("click",e=>{if(!XMAS||!mSanta||e.target.closest("button,a,input,form,.mpanel,#mcard,.hg,li"))return;const cx=e.clientX/mS,cy=e.clientY/mS;
   if(hitSanta(mSanta,cx,cy)){giftAdd(mGifts,mSanta.x+6,mSanta.y+4,14);santaCaught()}});
 const ms=r(1e9);function r(n){return Math.floor(Math.random()*n)}
@@ -3547,6 +3605,7 @@ function mDrawFrame(now){
   for(const s of mStars){const y=((s.y*mH+now*.02*s.d+(rush?now*.4*s.d:0))%mH+mH)%mH;mx.globalAlpha=sa*(.45+.45*Math.sin(now/700+s.p));mR("#fff",s.x*mW,y,1,rush?Math.max(1,s.d*6):1)}mx.globalAlpha=1;
   eggs(now,t);
   if(XMAS){giftStep(mGifts,mR,1/60,mH);snowStep(mSnow,mRA,mW,mH,1/60,.75,now)}
+  if(NY){const home=!$("mstart").hidden||!$("mlobby").hidden,won=G&&G.ph==="over"&&winP;if(home||won||mFw.sh&&mFw.sh.length+mFw.sp.length){fwStep(mFw,mR,mRA,mW,mH,1/60,won?2.4:home?.3:0,.06,.42);fwFlash(mFw,mRA,mW,mH)}}
   if(!$("mstart").hidden||!$("mlobby").hidden)mHome(now,!$("mstart").hidden);
   if(isNova()&&G.ph!=="lobby"){novaDraw(now);if(!mp.hidden)mraf=requestAnimationFrame(mDraw);return}
   // launch pads: rockets lift off, then the rocks drift down and away
