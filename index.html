@@ -170,7 +170,7 @@ header .mbtn{width:44px;height:44px;background:var(--card);border:1px solid var(
       <p>Every prompt has a list of accepted answers, each with a fixed rarity. Answers that aren't on the list don't count, so try another.</p>
     </div>
     <button class="big" id="begin">▲ BEGIN ASCENT ▲</button>
-    <div class="irow"><span id="streak"></span><button class="sm" id="iStory"><i class="stsh" aria-hidden="true"></i>STORY <i class="stsp4" aria-hidden="true">✦</i><b class="newb">NEW</b></button><button class="sm" id="iMulti">ROCKET ROYALE ⚔</button><button class="sm" id="iArch" aria-expanded="false">ARCHIVE ↺</button><button class="sm" id="iPractice">PRACTICE ∞</button></div>
+    <div class="irow"><span id="streak"></span><button class="sm" id="iShare" type="button" hidden>SHARE ↗</button><button class="sm" id="iStory"><i class="stsh" aria-hidden="true"></i>STORY <i class="stsp4" aria-hidden="true">✦</i><b class="newb">NEW</b></button><button class="sm" id="iMulti">ROCKET ROYALE ⚔</button><button class="sm" id="iArch" aria-expanded="false">ARCHIVE ↺</button><button class="sm" id="iPractice">PRACTICE ∞</button></div>
     <div id="archBox" hidden></div>
   </div>
 </section>
@@ -202,7 +202,7 @@ header .mbtn{width:44px;height:44px;background:var(--card);border:1px solid var(
   <div id="stres" class="stv stpanel" hidden>
     <h2 id="strt"></h2><b id="strn"></b><div id="strs"></div><p id="strl"></p><ol id="strlist" hidden></ol>
     <div class="stsp"><b>SPROCKET</b><p id="strq"></p></div>
-    <div class="strow"><button type="button" id="strretry">RETRY</button><button type="button" id="strnext" class="stbig">NEXT ▶</button><button type="button" id="strmap">MAP</button></div>
+    <div class="strow"><button type="button" id="strretry">RETRY</button><button type="button" id="strnext" class="stbig">NEXT ▶</button><button type="button" id="strmap">MAP</button></div><button type="button" id="strshare">Share</button><span id="strsm" aria-live="polite"></span>
   </div>
   <div id="stcut" class="stv" hidden>
     <div id="stcd" hidden></div><div id="sttitle" hidden><small></small><h2></h2><p></p></div>
@@ -246,6 +246,7 @@ header .mbtn{width:44px;height:44px;background:var(--card);border:1px solid var(
 #strs{display:flex;gap:10px;font-size:48px;line-height:1}#strs i{font-style:normal;color:#252b55;text-shadow:0 4px 0 #000}
 #strs i.on{color:#ffd166;animation:ststar .6s cubic-bezier(.2,1.8,.4,1) both;text-shadow:0 0 18px rgba(255,209,102,.7),0 4px 0 #000}
 #strl{margin:0;color:#e6ecff}
+#strshare{background:none;border:0;color:#ffd166;font:13px Silkscreen,monospace;letter-spacing:.1em;text-decoration:underline;text-underline-offset:4px;padding:8px;cursor:pointer}#strsm{font:13px Inter,sans-serif;color:#35d0a5;min-height:1em}
 #strlist{list-style:none;margin:0;padding:0;width:100%;display:grid;gap:4px;text-align:start}
 #strlist li{display:flex;justify-content:space-between;gap:10px;background:rgba(6,9,30,.85);border:2px solid #1c2350;padding:6px 10px;font:13px Inter,sans-serif;animation:stin .4s both}
 #strlist li span{color:#9aa3c7;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}#strlist li b{white-space:nowrap;max-width:62%;overflow:hidden;text-overflow:ellipsis;flex-shrink:0;font-family:Silkscreen,monospace;font-weight:400;font-size:12px}
@@ -844,6 +845,7 @@ input.bad{border-color:var(--flame);animation:qk .4s linear}
 #ans,#mans{caret-color:#ffd166;transition:box-shadow .35s ease-out,border-color .2s,text-shadow .35s ease-out}
 #ans.kp,#mans.kp{box-shadow:0 0 0 1px rgba(83,214,255,.35),0 0 14px rgba(83,214,255,.35);text-shadow:0 0 6px rgba(160,230,255,.55);transition:box-shadow .04s,text-shadow .04s}
 .go{background:var(--flame);color:#fff;border:0;border-radius:12px;padding:0 26px;min-height:52px;font-weight:700;font-family:"Space Grotesk",sans-serif;font-size:18px}
+.sharer{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:4px 0 18px}#copy{min-width:220px;font-size:17px;box-shadow:0 4px 0 #8a2412}#copyMsg{font-size:14px;color:var(--mute)}
 .go:disabled{opacity:.5;cursor:default}
 .ghost{background:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:0 18px;min-height:44px}
 #flash{min-height:56px;border-radius:12px;padding:12px 16px;background:var(--bg);border:1px solid var(--line);color:var(--mute)}
@@ -898,7 +900,9 @@ ol li{border-inline-start:4px solid transparent}
 .nextl b{grid-column:2;grid-row:1/3;justify-self:end;font:clamp(26px,5vw,40px) "Press Start 2P",Silkscreen,monospace;font-weight:400;color:#f4f7ff;letter-spacing:.04em;text-shadow:-2px 0 rgba(255,79,163,.75),2px 0 rgba(53,224,255,.75),0 0 16px rgba(120,200,255,.3);font-variant-numeric:tabular-nums}
 .nl2{font-size:12px;color:var(--mute);grid-column:1}
 @media(max-width:520px){.nextl{grid-template-columns:1fr}.nextl b{grid-column:1;grid-row:auto;justify-self:start}}
-.cue{display:none}
+.cue,.fshare{display:none}
+body.fin .fshare{display:block;position:relative;z-index:1;margin:calc(100svh - var(--hh,80px) - 215px) auto 0;min-width:230px;font-size:17px;box-shadow:0 4px 0 #8a2412,0 0 24px rgba(255,90,54,.45)}
+body.fin .fshare+.cue{margin-top:16px}
 body.fin .stage{display:block;padding:0;max-width:none}
 body.fin .sky{position:fixed!important;inset:0;height:100vh!important;height:100lvh!important;border-radius:0;z-index:0}
 body.fin .sky .alt{top:calc(var(--hh,80px) + 14px)}
@@ -937,6 +941,7 @@ body.fin .cue{font-size:14px;letter-spacing:.15em;text-shadow:-1px 0 rgba(255,79
 body.fin .sky .alt{background:rgba(3,8,24,.55);border:2px solid rgba(110,190,255,.28);border-radius:4px}
 body.fin .sky .alt b{font-family:Silkscreen,monospace;font-weight:400;text-shadow:-1px 0 rgba(255,79,163,.7),1px 0 rgba(53,224,255,.7)}
 </style>
+  <button class="go fshare" id="fshare" type="button">Share result</button>
   <button class="cue" id="cue" type="button">SCROLL FOR YOUR RESULTS<i>▼</i></button>
   <section class="card" aria-live="polite">
     <div class="meta"><span id="dateLbl"></span></div>
@@ -944,11 +949,12 @@ body.fin .sky .alt b{font-family:Silkscreen,monospace;font-weight:400;text-shado
     <div id="done">
       <h2 id="doneT"></h2>
       <p id="doneS"></p>
+      <div class="sharer"><button class="go" id="copy" type="button">Share result</button><span id="copyMsg" aria-live="polite"></span></div>
       <div class="nextl" id="nextL" hidden><span class="nl1">NEXT LAUNCH IN</span><b id="nextT">--:--:--</b><span class="nl2">New prompts at midnight, your time</span></div>
       <div class="key" id="lb" hidden><h3 id="lbh">Today's top flights</h3><ol id="lbl"></ol><div id="lbme"></div></div>
       <div class="key"><h3>Flight key · % of players with the same answer</h3><div id="legend"></div></div>
       <div id="xpl"></div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="go" id="copy">Copy result</button><button class="ghost" id="again" hidden>New practice run</button></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="ghost" id="again" hidden>New practice run</button></div>
     </div>
     <ol id="log"></ol>
     <p class="note" id="status"></p>
@@ -3054,11 +3060,24 @@ $("xpl").addEventListener("input",e=>{if(!e.target.classList.contains("xs"))retu
 function finale(){if(fixed())refreshPlays();sfx.finish();const y=(parseFloat($("rocket").style.bottom)||44)+40,cols=["#ff5a36","#ffd166","#f4efe0","#4fb0ff"];
   for(let i=0;i<46;i++){const a=Math.random()*Math.PI*2,d=60+Math.random()*170;add("spark",`left:50%;bottom:${y}px;background:${cols[i%4]};--dx:${(Math.cos(a)*d).toFixed(0)}px;--dy:${(Math.sin(a)*d).toFixed(0)}px;animation-delay:${(Math.random()*.2).toFixed(2)}s`,"",1700)}
   add("banner","",milestone(total()),2500)}
-$("copy").addEventListener("click",async()=>{sfx.click();
-  const bar=answers.map(a=>(TC[a.tier]||TIERS[0]).sq).join("");
-  const txt=`Liftoff ${mode==="daily"?"#"+launchNo(today):mode==="archive"?"#"+launchNo(day)+" (archive)":"practice"}\n${bar}\n${fmt(total())}, ${milestone(total())}`;
-  try{await navigator.clipboard.writeText(txt);$("copy").textContent="Copied"}catch(e){$("doneS").textContent=txt}
-  setTimeout(()=>$("copy").textContent="Copy result",1500)});
+// ---- sharing: the phone's share sheet where there is one, the clipboard elsewhere ----
+const SHARE_URL="https://play-liftoff.github.io";
+const canShareSheet=()=>!!navigator.share&&matchMedia("(pointer:coarse)").matches;
+function streakNow(){let st=0;const dd=new Date();const key=x=>"liftoff-"+x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
+  const done=x=>{try{const a=savedRun(JSON.parse(localStorage.getItem(key(x))||"null"));return !!a&&a.length>=N}catch(e){return false}};
+  if(!done(dd))dd.setDate(dd.getDate()-1);while(done(dd)&&st<999){st++;dd.setDate(dd.getDate()-1)}return st}
+function shareText(){const bar=answers.map(a=>(TC[a.tier]||TIERS[0]).sq).join(""),km=total(),st=mode==="daily"?streakNow():0;
+  const head=mode==="daily"?`Liftoff #${launchNo(today)} 🚀`:mode==="archive"?`Liftoff #${launchNo(day)} (archive) 🚀`:"Liftoff practice 🚀";
+  return`${head}\n${bar}\n${fmt(km)} · ${milestone(km)}${st>1?`\n🔥 ${st}-day streak`:""}\n${SHARE_URL}`}
+async function shareOut(txt,btn,msgEl,label){
+  const say=m=>{if(msgEl){msgEl.textContent=m;clearTimeout(msgEl._t);msgEl._t=setTimeout(()=>msgEl.textContent="",2600)}};
+  if(canShareSheet()){try{await navigator.share({text:txt});return}catch(e){if(e&&e.name==="AbortError")return}}
+  try{await navigator.clipboard.writeText(txt);btn.textContent="Copied ✓";say("Paste it in a chat.");setTimeout(()=>btn.textContent=label,1800)}
+  catch(e){say("");if(msgEl){msgEl.textContent=txt;msgEl.style.whiteSpace="pre-line"}}}
+const shareLabel=()=>canShareSheet()?"📤 Share result":"📋 Copy result";
+$("copy").textContent=shareLabel();$("fshare").textContent=shareLabel();
+$("fshare").addEventListener("click",()=>{sfx.click();shareOut(shareText(),$("fshare"),$("copyMsg"),shareLabel())});
+$("copy").addEventListener("click",()=>{sfx.click();shareOut(shareText(),$("copy"),$("copyMsg"),shareLabel())});
 function setMode(m,dt){mode=m;$("mDaily").setAttribute("aria-pressed",m==="daily");$("mPractice").setAttribute("aria-pressed",m==="practice");
   landed=false;MAXKM=m==="practice"?5000000000:2700000;day=m==="archive"&&dt?dt:today;
   if(m==="daily"||m==="archive"){packCat=null;TH=null}if(m==="practice"&&!packCat)TH=null;
@@ -3299,13 +3318,14 @@ size();addEventListener("resize",()=>{size();if(reduce)draw(performance.now())})
 document.body.style.overflow="hidden";
 const iS=$("iSnd"),syncS=()=>iS.textContent=muted?"Sound off":"Sound on";syncS();
 iS.addEventListener("click",()=>{sb.click();syncS()});sb.addEventListener("click",syncS);
+$("iShare").addEventListener("click",()=>{sfx.click();shareOut(shareText(),$("iShare"),null,"SHARE ↗")});
 $("howT").addEventListener("click",()=>{const b=$("howBox"),o=b.hidden;b.hidden=!o;$("howT").setAttribute("aria-expanded",String(o));$("howT").textContent=(o?"− ":"+ ")+"How to play";sfx.click()});
 function info(){
   let st=0;const dd=new Date();const key=x=>"liftoff-"+x.getFullYear()+"-"+String(x.getMonth()+1).padStart(2,"0")+"-"+String(x.getDate()).padStart(2,"0");
   const done=x=>{try{const a=savedRun(JSON.parse(localStorage.getItem(key(x))||"null"));return !!a&&a.length>=N}catch(e){return false}};
   if(!done(dd))dd.setDate(dd.getDate()-1);while(done(dd)&&st<999){st++;dd.setDate(dd.getDate()-1)}
   const num=launchNo(today);
-  $("streak").textContent=`LAUNCH #${num} · STREAK ${st}`;
+  $("streak").textContent=`LAUNCH #${num} · STREAK ${st}`;$("iShare").hidden=!(mode==="daily"&&isDone());
   $("begin").textContent=mode==="daily"&&isDone()?"▲ VIEW TODAY'S FLIGHT ▲":answers.length&&mode==="daily"?"▲ RESUME ASCENT ▲":"▲ BEGIN ASCENT ▲"}
 info();
 let leaving=false;
@@ -4131,7 +4151,10 @@ function stScore(m,ans,km){const landed=ans.filter(Boolean),g=m.goal;
   const pass=g.t==="km"?km>=g.v:g.t==="landed"?landed.length>=g.v:g.t==="tier"?landed.filter(a=>a.t>=g.min).length>=g.v:false;
   const av=ans.reduce((q,a)=>q+(a?a.t:0),0)/m.n;return pass?1+(av>=2?1:0)+(av>=3?1:0):0}
 function stEnd(){const R=stRun;stStop();const st=stScore(R.m,R.ans,R.km);stResult(R.c,R.m,st,`${R.ans.filter(Boolean).length} of ${R.m.n} landed · ${fmt(R.km)}`,R.ans.map((a,i)=>({q:P[R.ids[i]][0],a})))}
-function stResult(c,m,st,line,list){const bl=isBlind(m);
+let stShareTxt="";function stResult(c,m,st,line,list){const bl=isBlind(m);
+  {const tot=STORY.reduce((q,cc)=>q+cc.ms.reduce((a,mm)=>a+(SS.stars[mm.id]||0),0),0)+Math.max(0,st-(SS.stars[m.id]||0));
+   stShareTxt=`Liftoff Story 🚀 Chapter ${c.id}: ${c.name}\n${m.boss?"☠ ":""}${m.name} ${"★".repeat(st)}${"☆".repeat(3-st)}${list&&list.length?"\n"+list.map(x=>x.a?TIERS[x.a.t].sq:"⬛").join(""):""}\nVoyage: ★ ${tot}/${STORY.length*9}\n${SHARE_URL}`;
+   $("strshare").textContent=canShareSheet()?"📤 Share":"📋 Copy result";$("strshare").hidden=!st}
   $("strlist").innerHTML=(list||[]).map((x,i)=>`<li style="animation-delay:${(bl?.9:.5)+i*(bl?.55:.12)}s"><span>${esc(x.q)}</span><b style="color:${x.a?TIERS[x.a.t].col:"#59607a"}">${x.a?`${esc(x.a.raw)} · ${TIERS[x.a.t].name}`:"Out of fuel"}</b></li>`).join("");$("strlist").hidden=!list;
   if(bl&&list)list.forEach((x,i)=>{if(x.a)try{tone(SCALE[Math.min(9,x.a.t+2)],.9+i*.55,.2,"triangle",.07)}catch(e){}});const before=chDone(c),prev=SS.stars[m.id]||0;if(st>prev){SS.stars[m.id]=st;stSave()}if(STORY.every(chDone)&&!SS.fin){SS.fin=1;stSave()}
   stShow("stres");$("strt").textContent=st?"MISSION COMPLETE":"MISSION FAILED";$("strt").className=st?"ok":"";$("strn").textContent=m.name;$("strl").textContent=line;
@@ -4295,6 +4318,7 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&!sv.hidden&&stCutState)stCut
 $("stf").addEventListener("submit",e=>{e.preventDefault();stSubmit()});
 $("stin").addEventListener("input",()=>{const R=stRun,el=$("stin");if(R&&(R.rs||[]).includes("noe")&&/e/i.test(el.value)){el.value=el.value.replace(/e/gi,"");$("stmsg").textContent="❄ The E key is frozen solid.";try{tone(1800,0,.05,"square",.03,1200)}catch(e){}}});
 $("stquit").addEventListener("click",()=>{stStop();stMap()});
+$("strshare").addEventListener("click",()=>{sfx.click();shareOut(stShareTxt,$("strshare"),$("strsm"),canShareSheet()?"📤 Share":"📋 Copy result")});
 $("strretry").addEventListener("click",()=>stBrief($("strretry").dataset.m));$("strnext").addEventListener("click",()=>stBrief($("strnext").dataset.m));
 $("strmap").addEventListener("click",()=>{const cut=$("strmap").dataset.cut;if(cut!=="")stAfterChapter(+cut);else stMap()});
 $("stskip").addEventListener("click",()=>stCutEnd());
