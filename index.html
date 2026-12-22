@@ -987,53 +987,6 @@ body.fin .sky .alt b{font-family:Silkscreen,monospace;font-weight:400;text-shado
 footer{color:var(--mute);font-size:14px}
 footer .wrap{padding-block:18px}
 </style>
-<style id="smooth">
-/* ---- motion: one easing for every control and screen, with static living under all of it ---- */
-:root{--ease:cubic-bezier(.2,.8,.2,1);--grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-button,a,input{-webkit-tap-highlight-color:transparent}
-:root button{transition:color .2s var(--ease),background-color .2s var(--ease),border-color .2s var(--ease),box-shadow .25s var(--ease),opacity .2s var(--ease),filter .2s var(--ease),transform .2s var(--ease),scale .18s var(--ease)}
-:root button:active:not(:disabled){scale:.97;transition-duration:.06s}
-#menu .mnu,#archBox,.stv,.mhome,.mpanel{scrollbar-width:thin;scrollbar-color:#2c3f8a transparent;overscroll-behavior:contain}
-@keyframes rise{from{opacity:0;translate:0 12px}}
-@keyframes fadein{from{opacity:0}}
-/* screens cross-fade both ways; browsers without allow-discrete just switch as before */
-#menu,#mp,#st,#tp,#game,.mpanel,.mmodal{transition:opacity .28s var(--ease),translate .28s var(--ease),display .28s allow-discrete}
-#menu[hidden],#mp[hidden],#st[hidden],#tp[hidden],#game[hidden],.mpanel[hidden],.mmodal[hidden]{opacity:0;pointer-events:none}
-.mpanel[hidden],.mmodal[hidden]{translate:0 10px}
-@starting-style{#menu,#mp,#st,#tp,.mpanel,.mmodal{opacity:0}.mpanel,.mmodal{translate:0 14px}}
-.mnu{transition:translate .28s var(--ease),scale .28s var(--ease)}
-#menu[hidden] .mnu{translate:0 10px;scale:.985}
-@starting-style{.mnu{translate:0 16px;scale:.98}}
-/* content settles in, top to bottom */
-#intro .logo{animation:fadein .5s both,gl 4s steps(1) infinite}
-.isub,.itag,.howt,.iwrap>.big,.irow{animation:rise .5s var(--ease) both}
-.itag{animation-delay:.05s}.howt{animation-delay:.08s}.iwrap>.big{animation-delay:.12s}.irow{animation-delay:.17s}
-#howBox,#archBox{animation:rise .3s var(--ease) both}
-#mnuBody.ent>*{animation:rise .32s var(--ease) both}
-#mnuBody.ent>.mgrid{animation:none}
-#mnuBody.ent .mt{animation:rise .34s var(--ease) both}
-#mnuBody.ent .mt:nth-child(n+3){animation-delay:.03s}#mnuBody.ent .mt:nth-child(n+5){animation-delay:.06s}#mnuBody.ent .mt:nth-child(n+7){animation-delay:.09s}#mnuBody.ent .mt:nth-child(n+9){animation-delay:.12s}
-.mhome .mbox{animation:rise .42s var(--ease) both}.mhome .mbox:nth-child(2){animation-delay:.06s}.mhome .mbox:nth-child(3){animation-delay:.12s}
-#stmap .stch:nth-child(2){animation-delay:.06s}#stmap .stch:nth-child(3){animation-delay:.12s}#stmap .stch:nth-child(n+4){animation-delay:.18s}
-#stplay .stcard{animation:rise .4s var(--ease) both}
-/* start screen buttons: an even grid instead of a ragged wrap */
-.irow{display:grid;grid-template-columns:1fr 1fr}
-.irow #streak,.irow #iShare{grid-column:1/-1;margin:0;text-align:center}
-.irow .sm{padding:0 8px;width:100%}
-.irow #streak{justify-self:center;padding:5px 14px;font-size:13px}
-@media(max-width:700px){.iwrap>.big{margin-top:clamp(20px,12svh,110px)}.irow .sm{padding:0 4px;letter-spacing:0;font-size:clamp(11px,3.5vw,14px)}}
-/* the static: drifting grain and a slow roll bar behind the text of every screen */
-.scan{overflow:hidden}
-#intro .scan::before,#game .scan::before,#tp .scan::before,#st::before,#zap{content:"";position:absolute;inset:-80px;background-image:var(--grain);opacity:.09;pointer-events:none;animation:grain .5s steps(1) infinite}
-#intro .scan::after,#game .scan::after,#tp .scan::after,#st::after{content:"";position:absolute;left:0;right:0;top:-140px;height:140px;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(190,225,255,.09),rgba(255,255,255,0));animation:roll 9s linear infinite}
-#st::before,#st::after{z-index:1}
-@keyframes grain{0%{transform:none}20%{transform:translate(-61px,37px)}40%{transform:translate(43px,-72px)}60%{transform:translate(-29px,-51px)}80%{transform:translate(71px,66px)}}
-@keyframes roll{to{transform:translateY(calc(100vh + 140px))}}
-/* a breath of static when the channel changes */
-#zap{position:fixed;z-index:400;opacity:0;animation:none}
-#zap.on{animation:grain .3s steps(1) infinite,zap .34s ease-out}
-@keyframes zap{0%{opacity:0}25%{opacity:.2}100%{opacity:0}}
-</style>
 <section class="how"><div class="wrap">
   <h2>The rarer the answer, the higher the climb</h2>
   <p>Each answer is scored by how many of today's other players gave the same one. Until at least ten people have played a day, and in practice runs, rarity is estimated instead: every prompt has a built-in list of accepted answers, each with a fixed rarity. Anything that isn't on the list is turned down.</p>
@@ -4691,11 +4644,11 @@ const IC={
  settings:'<svg viewBox="0 0 12 12"><path fill="currentColor" d="M5 0h2v2h1V1h1v1h1v1H9v1h1v1h2v2h-2v1h1v1h-1v1H9v-1H8v1H7v2H5v-2H4v1H3v-1H2V9H1V8h1V7H0V5h2V4H1V3h1V2h1V1h1v1h1zM5 4v1H4v2h1v1h2V7h1V5H7V4z"/></svg>',
  how:'<svg viewBox="0 0 12 12"><path fill="currentColor" d="M3 1h6v1h1v3H9v1H7v2H5V5h1V4h2V2H4v1H2V2h1zM5 9h2v2H5z"/></svg>',
  home:'<svg viewBox="0 0 12 12"><path fill="currentColor" d="M5 1h2v1h1v1h1v1h1v1h1v1h-1v5H7V8H5v3H2V6H1V5h1V4h1V3h1V2h1z"/></svg>'};
-const menu=$("menu");let view="main",resume=null,shown="";
+const menu=$("menu");let view="main",resume=null;
 const tile=(id,ic,label,on)=>`<button class="mt${on?" on":""}" data-go="${id}">${IC[ic]}<span>${label}</span></button>`;
 function curMode(){if(!$("mp").hidden)return"royale";if(!$("intro").hidden)return"";return mode==="practice"?"endless":mode==="archive"?"archive":"daily"}
 function savedDays(){const out=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);const m=/^liftoff-(?:arch-)?(\d{4}-\d{2}-\d{2})$/.exec(k||"");if(!m)continue;const a=savedRun(JSON.parse(localStorage.getItem(k)||"null"));if(a&&a.length)out.push({d:m[1],arch:k.includes("arch"),a})}}catch(e){}return out}
-function draw(){const b=$("mnuBody"),cm=curMode();b.classList.toggle("ent",shown!==view);if(shown!==view)menu.querySelector(".mnu").scrollTop=0;shown=view;
+function draw(){const b=$("mnuBody"),cm=curMode();
   if(view==="main"){b.innerHTML=`<div class="sec">LAUNCH PAD</div><div class="mgrid">${tile("daily","daily","DAILY LAUNCH",cm==="daily")}${tile("endless","endless","ENDLESS ORBIT",cm==="endless")}${tile("royale","royale","ROCKET ROYALE",cm==="royale")}${tile("archive","archive","ARCHIVE",cm==="archive")}${tile("packs","packs","MISSION PACKS")}${tile("log","log","FLIGHT LOG")}${tile("settings","settings","SETTINGS")}${tile("how","how","HOW TO PLAY")}${tile("home","home","START SCREEN")}</div>`;return}
   const back='<button class="mback" data-go="back">◀ BACK</button>';
   if(view==="log"){const ds=savedDays(),full=ds.filter(x=>x.a.length>=N),all=ds.flatMap(x=>x.a),best=full.reduce((m,x)=>Math.max(m,x.a.reduce((q,y)=>q+(+y.km||0),0)),0),cnt={};
@@ -4718,7 +4671,7 @@ function draw(){const b=$("mnuBody"),cm=curMode();b.classList.toggle("ent",shown
     <p><b>Endless Orbit.</b> Prompts keep coming until you land. Mission Packs keep it to one topic.</p>
     <p><b>Rocket Royale.</b> Battle friends or bots. Rarer answers fire at players with more common ones; close calls dodge. Last rocket flying wins.</p>
     <p><b>Archive.</b> Replay any past Daily Launch.</p></div>`;return}}
-function open(){if(!gm.hidden&&!hold&&!isDone()){paused=true;resume=()=>{paused=false}}view="main";shown="";draw();menu.hidden=false;try{sfx.click()}catch(e){}$("mnuX").focus()}
+function open(){if(!gm.hidden&&!hold&&!isDone()){paused=true;resume=()=>{paused=false}}view="main";draw();menu.hidden=false;try{sfx.click()}catch(e){}$("mnuX").focus()}
 function close(){menu.hidden=true;if(resume){resume();resume=null}}
 function toIntro(){if(!$("tp").hidden)closeTp();if(!$("mp").hidden)$("mquit").click();hideGame();stopTimer();const it=$("intro");it.hidden=false;document.body.style.overflow="hidden";scrollTo(0,0)}
 function act(go){
@@ -4751,12 +4704,6 @@ document.getElementById("mhowb").addEventListener("click",()=>{const h=document.
 function tickNext(){const el=document.getElementById("nextT");if(!el)return;const n=new Date(),m=new Date(n);m.setHours(24,0,0,0);let d=Math.max(0,Math.floor((m-n)/1000));const h=Math.floor(d/3600),mi=Math.floor(d%3600/60),se=d%60,p=x=>String(x).padStart(2,"0");el.textContent=`${p(h)}:${p(mi)}:${p(se)}`;
   if(d===0&&!document.getElementById("nextL").hidden){document.querySelector("#nextL .nl1").textContent="NEW LAUNCH READY";document.querySelector("#nextL .nl2").textContent="Refresh the page to play today's prompts"}}
 setInterval(tickNext,1000);
-// channel change: a short burst of static when a screen comes up, and a closing screen lets go of the keyboard while it fades
-{const z=document.createElement("div");z.id="zap";z.setAttribute("aria-hidden","true");document.body.append(z);z.addEventListener("animationend",()=>z.classList.remove("on"));
-const mo=new MutationObserver(ms=>{let on=false;for(const m of ms){const e=m.target;if(e.hidden===(m.oldValue!==null))continue;
-  if(e.hidden){if(e.contains(document.activeElement))document.activeElement.blur()}else if(e.id!=="game"&&e.id!=="menu")on=true}
-  if(on){z.classList.remove("on");void z.offsetWidth;z.classList.add("on")}});
-for(const id of ["menu","intro","mp","st","tp","game"])mo.observe(document.getElementById(id),{attributes:true,attributeFilter:["hidden"],attributeOldValue:true})}
 </script>
 </body>
 </html>
