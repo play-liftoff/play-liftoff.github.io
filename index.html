@@ -2705,6 +2705,11 @@ const palKeys=Object.keys(PAL).filter(k=>k.length>=7);
 function placeAlias(n,pid){const m=n.replace(/^(la|le|les|l|du|de la|province d[eu]|province de l) /,"");let v=PAL[n]||PAL[m];
   if(!v&&m.length>=7){const k=palKeys.find(k=>osa(m,k,1)<=1);if(k)v=PAL[k]}
   if(v)for(const x of v){const r=resolve(x,pid,true);if(r)return r}return null}
+// Typed symbols ("+", "%", "?") on the prompts where a symbol is an answer. norm() drops punctuation, so swap in the listed name first.
+const SYMQ=/^(A key on a calculator|A punctuation mark|A keyboard key)/;
+const SYM={"+":"plus|plus sign","-":"minus|hyphen","−":"minus","–":"en dash|minus","—":"em dash|minus","*":"multiply|asterisk","×":"multiply","✕":"multiply","·":"multiply|bullet point","/":"divide|slash","÷":"divide|obelus","=":"equals|equals sign","%":"percent|percent sign",".":"decimal point|period",",":"comma","√":"square root","∛":"cube root","³√":"cube root","π":"pi","^":"exponent|caret","!":"factorial|exclamation mark|exclamation point","(":"open bracket|parentheses|parenthesis",")":"close bracket|parentheses|parenthesis","()":"parentheses|parenthesis","[":"brackets|square brackets|square bracket","]":"brackets|square brackets|square bracket","[]":"brackets|square brackets|square bracket","{":"curly brackets|curly brace","}":"curly brackets|curly brace","{}":"curly brackets|curly brace","+/-":"plus minus","±":"plus minus","(-)":"negative","²":"squared","x²":"x squared","x^2":"x squared","³":"cubed","x³":"x cubed","x^3":"x cubed","^2":"squared","^3":"cubed","m+":"memory plus","m-":"memory minus","m−":"memory minus","tax+":"tax plus","tax-":"tax minus","tax−":"tax minus","<":"less than|angle brackets",">":"greater than|angle brackets","<>":"angle brackets","σ":"sigma","ς":"sigma","∑":"sigma","θ":"theta","∫":"integral","°":"degrees|degree symbol","€":"euro","←":"left arrow","→":"right arrow","↑":"up arrow","↓":"down arrow","⌫":"backspace","?":"question mark","¿":"inverted question mark","¡":"inverted exclamation mark","‽":"interrobang","?!":"interrobang","!?":"interrobang",":":"colon",";":"semicolon","'":"apostrophe","’":"apostrophe","‘":"single quote",'"':"quotation marks|quotation mark","“":"quotation marks|quotation mark","”":"quotation marks|quotation mark",'""':"quotation marks|quotation mark","“”":"quotation marks|quotation mark","''":"single quote","…":"ellipsis","...":"ellipsis","..":"ellipsis","--":"em dash|minus","«":"guillemets","»":"guillemets","«»":"guillemets","&":"ampersand","_":"underscore","~":"tilde","`":"backtick","@":"at sign","#":"hashtag","$":"dollar sign","£":"pound sign","\\":"backslash","|":"pipe","•":"bullet point|bullet","¶":"pilcrow","§":"section sign","†":"dagger","‡":"double dagger","©":"copyright symbol","⌘":"command","⌥":"option"};
+function symAns(raw,pid){if(!P[pid]||!SYMQ.test(P[pid][0]))return raw;const t=raw.toLowerCase().replace(/ (sign|symbol|button|key|mark)$/,"").replace(/\s+/g,"");
+  if(Object.hasOwn(SYM,t))for(const w of SYM[t].split("|")){const n=norm(w);if(n in P[pid][1]||n in bankOf(pid))return w}return raw}
 // returns the listed answer a typed (normalized) answer means, or null
 function resolve(n,pid,al){const cm=P[pid][1],bk=bankOf(pid);if(n in cm||n in bk)return n;const q=P[pid][0];
   if(WORDQ.test(q)){const t=n.replace(/ /g,"");for(const k in cm)if(k.replace(/ /g,"")===t)return k;for(const k in bk)if(k.replace(/ /g,"")===t)return k;return null}
@@ -2967,7 +2972,7 @@ function render(){
 
 $("f").addEventListener("submit",async e=>{e.preventDefault();
   if(hold){leaveHold();return}
-  let raw=$("ans").value.trim(),n=norm(raw);const typed0=raw;if(!n||isDone()||$("launch").disabled)return;
+  let raw=symAns($("ans").value.trim(),ids[answers.length]),n=norm(raw);const typed0=raw;if(!n||isDone()||$("launch").disabled)return;
   {const rv=resolve(n,ids[answers.length]);if(rv&&rv!==n){n=rv;raw=bankRaw(ids[answers.length],rv)}else if(rv)n=rv}
   if(!(n in P[ids[answers.length]][1])&&!(n in bankOf(ids[answers.length]))&&!looksLikeWord(n))return nope("That doesn't look like a word.",{prompt:P[ids[answers.length]][0],answer:raw.slice(0,60)});
   if(isBad(raw)&&!(n in P[ids[answers.length]][1])&&!(n in bankOf(ids[answers.length])))return nope("That word isn't allowed in Liftoff.");
@@ -3881,7 +3886,7 @@ function startRound(){clearInterval(tickI);clearInterval(hsI);const dl=gAt+G.lef
     if(left<=0){clearInterval(tickI);if(amIn()&&!mine){const v=$("mans").value.trim();if(v&&!judging)submit(true);else lockIn({r:G.r,n:"",raw:"",t:-1})}}},200)}
 function lockIn(a){mine=a;MR.presence({a}).catch(()=>{});$("mans").disabled=true;$("mgo").disabled=true;
   $("mmsg").innerHTML=a.t>=0?`Locked in: <b style="color:${TIERS[a.t].col}">${esc(a.raw)}</b> · ${esc(TIERS[a.t].name)}. Waiting for the others…`:"No answer this round. You can't dodge.";}
-async function judge(pid,raw){let n=norm(raw);if(!n)return{ok:false,msg:"That doesn't look like a word."};
+async function judge(pid,raw){raw=symAns(raw,pid);let n=norm(raw);if(!n)return{ok:false,msg:"That doesn't look like a word."};
   {const rv=resolve(n,pid);if(rv&&rv!==n){n=rv;raw=bankRaw(pid,rv)}}
   if(!(n in P[pid][1])&&!(n in bankOf(pid))&&!looksLikeWord(n))return{ok:false,msg:"That doesn't look like a word."};
   if(isBad(raw)&&!(n in P[pid][1])&&!(n in bankOf(pid)))return{ok:false,msg:"That word isn't allowed."};
